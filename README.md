@@ -1,52 +1,45 @@
-<h1 align="center">
-    <img alt="Marvel App" src="https://upload.wikimedia.org/wikipedia/commons/0/04/MarvelLogo.svg" width="30%" />
-    <br>
-    Marvel App
-</h1>
+# Marvel App
 
-<h4 align="center">
-  Saiba mais sobre os seus personagens favoritos.
-</h4>
+Browse and search Marvel characters, then open a character to see their description and the comics they appear in. Data comes from the official [Marvel Comics API](https://developer.marvel.com/).
 
-<p align="center">
-  <a href="https://marvel-web.netlify.app/" target="_blank">
-    <img alt="Demo on Netlify" src="https://res.cloudinary.com/lukemorales/image/upload/v1599785319/readme_logos/demo_on_netlify_umjmch.png">
-  </a>
-</p>
+![React](https://img.shields.io/badge/React-18-61DAFB?logo=react&logoColor=black)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)
+![styled-components](https://img.shields.io/badge/styled--components-DB7093?logo=styledcomponents&logoColor=white)
 
-## Para começar:
+## Features
 
-- Para começar, você pode fazer o download do projeto. Ou clonar o projeto com o seguinte comando:
+- **Character list** loaded from the Marvel API. Characters without an image are filtered out
+- **Search by name**: press Enter to search, with a clear button to reset the list
+- **Character page** with banner, description and the comics the character appears in (cover and title)
+- **Loading states** for every request
+- Responsive layout with mobile detection
 
-`git clone https://github.com/GustavoAlbunio/marvel_app.git`
+## Tech stack
 
-- Agora entre na pasta criada pelo git com:
+React 18 · TypeScript · React Router v6 · styled-components · Axios · React Icons · Create React App · ESLint (Airbnb) + Prettier + EditorConfig
 
-`cd marvel_app`
+## Getting started
 
-- Depois, instale o projeto com o seguinte comando:
+**Requirements:** Node.js 18+ and Yarn.
 
-`yarn`
+```bash
+git clone https://github.com/gustavoalbunio/marvel-app.git
+cd marvel-app
+yarn
+yarn start      # http://localhost:3000
+```
 
-- Então execute o projeto com o comando abaixo ou [clique aqui](https://marvel-web.netlify.app/) para vizualizar a demo:
+The API client is in `src/services/api.ts`. To use your own key, create one on the [Marvel developer portal](https://developer.marvel.com/) and replace `apikey` and `hash` (`md5(ts + privateKey + publicKey)`).
 
-`yarn start`
+## Project structure
 
-## Como utilizar:
-
-Na tela inicial do app já são exibidos alguns personagens, porém, é possível realizar uma busca por nome, utilizando o campo de buscar logo abaixo do logo do app.
-
-## Tecnologias
-
-Esse projeto foi desenvolvido com as seguintes tecnologias
-
-- [ReactJS](https://reactjs.org/)
-- [Typescript][ts]
-- [react-router-dom](https://github.com/ReactTraining/react-router)
-- [styled-components](https://www.styled-components.com/)
-- [VS Code][vscode] com [EditorConfig][vceditconfig] e [ESLint][vceslint]
-
-[ts]: https://www.typescriptlang.org
-[vscode]: https://code.visualstudio.com/
-[vceslint]: https://marketplace.visualstudio.com/items?itemName=dbaeumer.vscode-eslint
-[vceditconfig]: https://marketplace.visualstudio.com/items?itemName=EditorConfig.EditorConfig
+```
+src/
+├── components/Loading/  # Loading indicator
+├── pages/
+│   ├── Characters/      # List and search
+│   └── Character/       # Details and comics
+├── routes/              # React Router routes
+├── services/api.ts      # Axios instance for the Marvel API
+└── styles/global.ts     # Global styles
+```
